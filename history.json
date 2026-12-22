@@ -14937,7 +14937,7 @@
     },
     {
       "date": "2026-12-22",
-      "takenAt": "2026-12-22T01:16:51.770Z",
+      "takenAt": "2026-12-22T23:45:46.752Z",
       "users": {
         "anubhavsri": {
           "solved": 979,
@@ -14948,8 +14948,8 @@
           "contests": 29
         },
         "_devesh_g": {
-          "solved": 1551,
-          "easy": 492,
+          "solved": 1552,
+          "easy": 493,
           "medium": 811,
           "hard": 248,
           "rating": 1656,
@@ -14964,8 +14964,8 @@
           "contests": 5
         },
         "raghu30": {
-          "solved": 1399,
-          "easy": 426,
+          "solved": 1400,
+          "easy": 427,
           "medium": 734,
           "hard": 239,
           "rating": 2280,
@@ -14980,8 +14980,8 @@
           "contests": 24
         },
         "santhoshwon": {
-          "solved": 795,
-          "easy": 251,
+          "solved": 796,
+          "easy": 252,
           "medium": 403,
           "hard": 141,
           "rating": 1420,
@@ -15132,8 +15132,8 @@
           "contests": 17
         },
         "sagargupta1610": {
-          "solved": 1352,
-          "easy": 484,
+          "solved": 1353,
+          "easy": 485,
           "medium": 697,
           "hard": 171,
           "rating": 2166,
