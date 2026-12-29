@@ -174,33 +174,43 @@
 }
 
 /* ============================================
-   Small screens (max-width: 480px)
+   Phones (max-width: 560px)
+   One row needs 549px, so the links get their own
+   row below the brand and the theme switch.
    ============================================ */
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  :root {
+    --navbar-height: 5.5rem;
+  }
+
   .navbar {
+    display: grid;
+    grid-template: 1fr 1fr / 1fr auto;
+    gap: 0;
     padding: 0 var(--space-sm);
   }
 
-  .navbar__brand {
-    font-size: var(--font-base);
-    letter-spacing: 0;
+  /* The list and the theme switch sit on the bar's own grid */
+  .navbar__nav {
+    display: contents;
   }
 
-  .navbar__nav-list,
-  .navbar__links {
+  /* Scrolls sideways when a larger text size makes the links too wide */
+  .navbar__nav-list {
+    grid-area: 2 / 1 / auto / -1;
+    align-self: stretch;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
-  .navbar__nav-list::-webkit-scrollbar,
-  .navbar__links::-webkit-scrollbar {
-    display: none;
+  .navbar__nav-list li {
+    flex: 1 0 auto;
   }
 
   .navbar__link {
-    font-size: var(--font-sm);
-    padding: var(--space-xs);
+    width: 100%;
+    justify-content: center;
+    padding: var(--space-sm) var(--space-xs);
   }
 }
 
