@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes } from 'react-router'
 import { ThemeProvider } from './contexts/ThemeContext'
 import NavBar from './components/Nav/NavBar'
 import ContentLoader from './components/Loader/ContentLoader'
@@ -28,50 +28,48 @@ function App() {
     let cancelled = false
 
     const fetchData = async () => {
-      try {
-        const filteredLeetcoders = leetcoders
-          .filter(
-            (leetcoder: { userName?: string }) =>
-              leetcoder.userName && leetcoder.userName.trim() !== ''
-          )
-          .map((leetcoder: { userName?: string }) => ({
-            ...leetcoder,
-            userName: leetcoder.userName!.toLowerCase()
-          }))
-
-        const updatedLeetcoders = await fetchDataWithProgress(
-          filteredLeetcoders,
-          ({ progress, currentlyProcessing }) => {
-            if (cancelled) return
-            setLoadingProgress(progress)
-            setCurrentlyProcessing(currentlyProcessing)
-          }
+      const filteredLeetcoders = leetcoders
+        .filter(
+          (leetcoder: { userName?: string }) =>
+            leetcoder.userName && leetcoder.userName.trim() !== ''
         )
-        if (cancelled) return
+        .map((leetcoder: { userName?: string }) => ({
+          ...leetcoder,
+          userName: leetcoder.userName!.toLowerCase()
+        }))
 
-        // Filter out users for whom data couldn't be fetched
-        const successfullyFetchedUsers = updatedLeetcoders.filter(
-          user => user.totalSolved !== undefined
-        )
-
-        if (successfullyFetchedUsers.length === 0) {
-          setError(
-            'Could not load any LeetCode profiles. The server may be waking up or LeetCode may be unreachable. Please try again in a moment.'
-          )
+      const updatedLeetcoders = await fetchDataWithProgress(
+        filteredLeetcoders,
+        ({ progress, currentlyProcessing }) => {
+          if (cancelled) return
+          setLoadingProgress(progress)
+          setCurrentlyProcessing(currentlyProcessing)
         }
-        setData(successfullyFetchedUsers)
-        setLoading(false)
-      } catch (err) {
-        if (cancelled) return
-        console.error('Error fetching leaderboard data:', err)
+      )
+      if (cancelled) return
+
+      // Filter out users for whom data couldn't be fetched
+      const successfullyFetchedUsers = updatedLeetcoders.filter(
+        user => user.totalSolved !== undefined
+      )
+
+      if (successfullyFetchedUsers.length === 0) {
         setError(
-          'Failed to load leaderboard data. Please check your connection and try again.'
+          'Could not load any LeetCode profiles. The server may be waking up or LeetCode may be unreachable. Please try again in a moment.'
         )
-        setLoading(false)
       }
+      setData(successfullyFetchedUsers)
+      setLoading(false)
     }
 
-    fetchData()
+    fetchData().catch(err => {
+      if (cancelled) return
+      console.error('Error fetching leaderboard data:', err)
+      setError(
+        'Failed to load leaderboard data. Please check your connection and try again.'
+      )
+      setLoading(false)
+    })
 
     return () => {
       cancelled = true

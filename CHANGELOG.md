@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.4.3] - 2026-12-29
+
+### Changed
+
+- The client depends on `react-router` 8 directly. It used `react-router-dom` 7,
+  which only got react-router 8 through an override, so Renovate never opened
+  its security updates. Routes and links work as before.
+
+### Security
+
+- react-router 8.5.5 and semver 6.3.2 close seven advisories: three high and
+  four moderate.
+
 ## [3.4.2] - 2026-10-23
 
 Docs only. No code or API changes.
