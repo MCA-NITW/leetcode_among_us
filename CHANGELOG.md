@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.4] - 2026-12-29
+
+### Fixed
+
+- Nav bar on phones: below 560px the four links get a full-width row under the
+  brand and the theme switch. At 430px and narrower, Compare and the switch used
+  to sit past the right edge, and nothing could scroll to them.
+
 ## [3.4.3] - 2026-12-29
 
 ### Changed

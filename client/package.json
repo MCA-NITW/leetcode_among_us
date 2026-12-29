@@ -1,6 +1,6 @@
 {
   "name": "leetcode-among-us-client",
-  "version": "3.4.3",
+  "version": "3.4.4",
   "private": true,
   "type": "module",
   "dependencies": {
